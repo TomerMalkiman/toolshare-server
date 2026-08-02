@@ -24,7 +24,9 @@ async function setupSshTunnelIfNeeded() {
       host: process.env.SSH_HOST,
       port: parseInt(process.env.SSH_PORT, 10) || 22,
       username: process.env.SSH_USER,
-      password: process.env.SSH_PASS
+      password: process.env.SSH_PASS,
+      readyTimeout: 30000,
+      debug: process.env.SSH_DEBUG === 'true' ? function (msg) { console.log('[ssh2] ' + msg); } : undefined
     },
     { dstAddr: '127.0.0.1', dstPort: 3306 }
   );
