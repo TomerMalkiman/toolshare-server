@@ -1,0 +1,44 @@
+<%- include('../partials/header', { title, active }) %>
+
+<section id="search-hero">
+  <div class="container">
+    <h1>כלים זמינים להשאלה</h1>
+    <p class="hero-sub-dark">כל הכלים שפורסמו על ידי השכנים בקהילת ToolShare</p>
+    <% if (currentUser) { %>
+      <a href="/tools/new" class="btn btn-orange"><i class="fa-solid fa-plus"></i> פרסם כלי חדש</a>
+    <% } else { %>
+      <a href="/login" class="btn btn-white" title="יש להתחבר כדי לפרסם כלי">התחבר כדי לפרסם כלי</a>
+    <% } %>
+  </div>
+</section>
+
+<section id="results-section">
+  <div class="container">
+    <p class="results-count"><%= tools.length %> כלים נמצאו במערכת</p>
+
+    <% if (tools.length === 0) { %>
+      <p class="empty-state">עדיין אין כלים במערכת. היו הראשונים לפרסם!</p>
+    <% } else { %>
+      <div class="results-grid">
+        <% tools.forEach(function (t) { %>
+          <article class="tool-card">
+            <figure class="tool-figure">
+              <img src="/images/tool-<%= t.category %>.svg" alt="<%= t.tool_name %>"
+                   onerror="this.src='/images/tool-generic.svg'">
+              <figcaption class="tool-cat-tag"><%= t.categoryLabel %></figcaption>
+            </figure>
+            <div class="tool-body">
+              <h3><%= t.tool_name %></h3>
+              <p class="tool-meta"><i class="fa-solid fa-location-dot"></i> <%= t.neighborhood %></p>
+              <p class="tool-meta"><i class="fa-solid fa-shekel-sign"></i> מקדמה: ₪<%= t.deposit_amount %></p>
+              <p class="tool-meta"><i class="fa-solid fa-user"></i> <%= t.owner_name %></p>
+              <p class="tool-desc"><%= t.description %></p>
+            </div>
+          </article>
+        <% }) %>
+      </div>
+    <% } %>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

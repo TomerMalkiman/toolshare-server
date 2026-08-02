@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= title %> | ToolShare</title>
+  <link rel="icon" type="image/svg+xml" href="/images/favicon.svg" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <nav class="header-desktop-nav" aria-label="ניווט ראשי">
+      <ul>
+        <li><a href="/" class="<%= active === 'home' ? 'active' : '' %>">דף הבית</a></li>
+        <li><a href="/tools" class="<%= active === 'tools' ? 'active' : '' %>">כלים</a></li>
+        <li><a href="/reviews" class="<%= active === 'reviews' ? 'active' : '' %>">ביקורות</a></li>
+        <li><a href="/tips" class="<%= active === 'tips' ? 'active' : '' %>">טיפים</a></li>
+      </ul>
+    </nav>
+    <a href="/" class="logo"><i class="fa-solid fa-screwdriver-wrench"></i> ToolShare</a>
+
+    <div class="auth-box">
+      <% if (currentUser) { %>
+        <span class="auth-hello">שלום, <%= currentUser.username %></span>
+        <form action="/logout" method="POST" class="inline-form">
+          <button type="submit" class="btn btn-white btn-sm">התנתק</button>
+        </form>
+      <% } else { %>
+        <a href="/login" class="btn btn-white btn-sm">התחברות</a>
+        <a href="/register" class="btn btn-orange btn-sm">הרשמה</a>
+      <% } %>
+    </div>
+
+    <button class="hamburger" onclick="toggleMenu()" aria-label="פתח תפריט"><i class="fa-solid fa-bars"></i></button>
+  </div>
+
+  <nav id="mobile-nav" class="nav-mobile" aria-label="ניווט למובייל">
+    <ul>
+      <li><a href="/">דף הבית</a></li>
+      <li><a href="/tools">כלים</a></li>
+      <li><a href="/reviews">ביקורות</a></li>
+      <li><a href="/tips">טיפים</a></li>
+      <% if (currentUser) { %>
+        <li><span class="auth-hello">שלום, <%= currentUser.username %></span></li>
+        <li>
+          <form action="/logout" method="POST" class="inline-form">
+            <button type="submit" class="btn btn-white btn-sm">התנתק</button>
+          </form>
+        </li>
+      <% } else { %>
+        <li><a href="/login">התחברות</a></li>
+        <li><a href="/register">הרשמה</a></li>
+      <% } %>
+    </ul>
+  </nav>
+</header>
+
+<% if (flash) { %>
+  <div class="flash-message flash-<%= flash.type %>">
+    <div class="container"><%= flash.message %></div>
+  </div>
+<% } %>
+
+<main>

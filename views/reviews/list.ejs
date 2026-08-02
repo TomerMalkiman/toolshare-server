@@ -1,0 +1,47 @@
+<%- include('../partials/header', { title, active }) %>
+
+<section id="reviews-hero">
+  <div class="container">
+    <h1>ביקורות שכנים</h1>
+    <p class="hero-sub-dark">מה השכנים חושבים על הכלים ששאלו</p>
+    <% if (currentUser) { %>
+      <a href="/reviews/new" class="btn btn-orange"><i class="fa-solid fa-plus"></i> כתוב ביקורת</a>
+    <% } else { %>
+      <a href="/login" class="btn btn-white">התחבר כדי לכתוב ביקורת</a>
+    <% } %>
+  </div>
+</section>
+
+<section id="reviews-timeline-section">
+  <div class="container">
+    <% if (reviews.length === 0) { %>
+      <p class="empty-state">עדיין אין ביקורות. היו הראשונים לכתוב!</p>
+    <% } else { %>
+      <ol class="reviews-timeline">
+        <% reviews.forEach(function (r) { %>
+          <li class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-card">
+              <div class="timeline-head">
+                <strong><%= r.tool_name %></strong>
+                <span class="stars"><%= '★'.repeat(r.rating) + '☆'.repeat(5 - r.rating) %></span>
+              </div>
+              <p class="timeline-comment"><%= r.comment %></p>
+              <div class="timeline-meta">
+                <span><i class="fa-solid fa-user"></i> <%= r.reviewer_name %></span>
+                <span><i class="fa-solid fa-location-dot"></i> <%= r.neighborhood %></span>
+                <% if (r.would_recommend) { %>
+                  <span class="badge badge-ok">ממליץ/ה</span>
+                <% } else { %>
+                  <span class="badge badge-off">לא ממליץ/ה</span>
+                <% } %>
+              </div>
+            </div>
+          </li>
+        <% }) %>
+      </ol>
+    <% } %>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

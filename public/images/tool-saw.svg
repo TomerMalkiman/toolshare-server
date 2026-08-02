@@ -1,0 +1,8 @@
+<svg viewBox="0 0 300 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="מסור יד">
+  <rect width="300" height="220" fill="#fdeaea"/>
+  <g>
+    <path d="M60,150 L210,60 L220,80 L70,170 Z" fill="#c0c0c0" stroke="#888" stroke-width="2"/>
+    <path d="M60,150 L75,150 L67,166 Z" fill="#c0c0c0"/>
+    <rect x="60" y="140" width="55" height="26" rx="10" fill="#7c2d12" transform="rotate(-30 87 153)"/>
+  </g>
+</svg>

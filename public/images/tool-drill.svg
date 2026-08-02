@@ -1,0 +1,10 @@
+<svg viewBox="0 0 300 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="מקדחה חשמלית">
+  <rect width="300" height="220" fill="#e8f5ee"/>
+  <g transform="translate(60,70)">
+    <rect x="0" y="30" width="110" height="34" rx="8" fill="#1f7a4a"/>
+    <rect x="105" y="20" width="55" height="14" rx="4" fill="#f59e0b"/>
+    <rect x="20" y="64" width="26" height="46" rx="8" fill="#1f7a4a"/>
+    <circle cx="160" cy="27" r="10" fill="#333"/>
+    <rect x="168" y="22" width="34" height="10" rx="3" fill="#888"/>
+  </g>
+</svg>

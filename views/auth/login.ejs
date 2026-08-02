@@ -1,0 +1,32 @@
+<%- include('../partials/header', { title, active: '' }) %>
+
+<section id="auth-section">
+  <div class="container auth-layout auth-layout-login">
+
+    <div class="auth-form-col">
+      <h1>התחברות</h1>
+      <p class="auth-sub">התחבר כדי לפרסם כלים, ביקורות וטיפים.</p>
+
+      <% if (error) { %>
+        <div class="form-status form-status-error"><%= error %></div>
+      <% } %>
+
+      <form action="/login" method="POST" class="publish-form" novalidate>
+        <div class="form-row">
+          <label for="username">שם משתמש</label>
+          <input type="text" id="username" name="username" required value="<%= values.username || '' %>">
+        </div>
+        <div class="form-row">
+          <label for="password">סיסמה</label>
+          <input type="password" id="password" name="password" required>
+        </div>
+        <button type="submit" class="btn btn-orange btn-lg btn-submit">התחבר</button>
+      </form>
+
+      <p class="auth-switch">עדיין אין לך חשבון? <a href="/register">הירשם כאן</a></p>
+    </div>
+
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

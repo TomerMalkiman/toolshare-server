@@ -1,0 +1,90 @@
+<%- include('partials/header', { title, active }) %>
+
+<section id="hero">
+  <div class="container">
+    <h1>שאל כלים מהשכנים.<br>חסוך כסף. חזק קהילה.</h1>
+    <p class="hero-sub">ToolShare - כעת עם הרשמה אישית, ביקורות שכנים וטיפים לתחזוקת כלים</p>
+    <div class="hero-cta">
+      <a href="/tools" class="btn btn-orange btn-lg"><i class="fa-solid fa-magnifying-glass"></i> לצפייה בכלים</a>
+      <% if (currentUser) { %>
+        <a href="/tools/new" class="btn btn-white btn-lg"><i class="fa-solid fa-plus"></i> פרסם כלי להשאלה</a>
+      <% } else { %>
+        <a href="/register" class="btn btn-white btn-lg"><i class="fa-solid fa-user-plus"></i> הרשמה חינם</a>
+      <% } %>
+    </div>
+  </div>
+</section>
+
+<section id="stats">
+  <div class="container">
+    <div class="stats-grid">
+      <div>
+        <div class="stat-num"><%= stats.toolsCount %></div>
+        <div class="stat-label">כלים במערכת</div>
+      </div>
+      <div>
+        <div class="stat-num"><%= stats.reviewsCount %></div>
+        <div class="stat-label">ביקורות שכנים</div>
+      </div>
+      <div>
+        <div class="stat-num"><%= stats.tipsCount %></div>
+        <div class="stat-label">טיפים לתחזוקה</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="container">
+    <div class="sec-head">
+      <h2>מה אפשר לעשות באתר?</h2>
+      <div class="sec-line"></div>
+    </div>
+    <div class="steps-grid">
+      <div class="step">
+        <span class="step-emoji"><i class="fa-solid fa-screwdriver-wrench"></i></span>
+        <h3>כלים</h3>
+        <p>עיינו בכלים שפורסמו, או פרסמו כלי משלכם להשאלה</p>
+        <a href="/tools" class="btn btn-white btn-sm">לכלים</a>
+      </div>
+      <div class="step">
+        <span class="step-emoji"><i class="fa-regular fa-comment"></i></span>
+        <h3>ביקורות</h3>
+        <p>קראו מה השכנים חושבים, או כתבו ביקורת משלכם</p>
+        <a href="/reviews" class="btn btn-white btn-sm">לביקורות</a>
+      </div>
+      <div class="step">
+        <span class="step-emoji"><i class="fa-regular fa-lightbulb"></i></span>
+        <h3>טיפים</h3>
+        <p>למדו איך לתחזק כלים, או שתפו טיפ משלכם</p>
+        <a href="/tips" class="btn btn-white btn-sm">לטיפים</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<% if (latestTools.length > 0) { %>
+<section id="testimonials">
+  <div class="container">
+    <div class="sec-head">
+      <h2>כלים שפורסמו לאחרונה</h2>
+      <div class="sec-line"></div>
+    </div>
+    <div class="results-grid">
+      <% latestTools.forEach(function (t) { %>
+        <article class="tool-card">
+          <figure class="tool-figure">
+            <img src="/images/tool-<%= t.category %>.svg" alt="<%= t.tool_name %>" onerror="this.src='/images/tool-generic.svg'">
+          </figure>
+          <div class="tool-body">
+            <h3><%= t.tool_name %></h3>
+            <p class="tool-meta"><i class="fa-solid fa-location-dot"></i> <%= t.neighborhood %></p>
+          </div>
+        </article>
+      <% }) %>
+    </div>
+  </div>
+</section>
+<% } %>
+
+<%- include('partials/footer') %>

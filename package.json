@@ -1,0 +1,19 @@
+{
+  "name": "toolshare-server",
+  "version": "1.0.0",
+  "description": "ToolShare - מערכת Node.js/Express בארכיטקטורת MVC עם הרשמה/התחברות ו-4 טבלאות עצמאיות ב-MySQL",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "node app.js"
+  },
+  "dependencies": {
+    "bcrypt": "^5.1.1",
+    "dotenv": "^16.4.5",
+    "ejs": "^3.1.10",
+    "express": "^4.19.2",
+    "express-session": "^1.18.0",
+    "mysql2": "^3.11.0",
+    "tunnel-ssh": "^5.2.0"
+  }
+}

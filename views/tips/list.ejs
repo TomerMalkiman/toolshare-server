@@ -1,0 +1,42 @@
+<%- include('../partials/header', { title, active }) %>
+
+<section id="tips-hero">
+  <div class="container">
+    <h1>טיפים לתחזוקת כלים</h1>
+    <p class="hero-sub-dark">עצות מהקהילה לשמור על הכלים שלכם במצב תקין לאורך זמן</p>
+    <% if (currentUser) { %>
+      <a href="/tips/new" class="btn btn-orange"><i class="fa-solid fa-plus"></i> שתף טיפ</a>
+    <% } else { %>
+      <a href="/login" class="btn btn-white">התחבר כדי לשתף טיפ</a>
+    <% } %>
+  </div>
+</section>
+
+<section id="tips-accordion-section">
+  <div class="container">
+    <% if (tips.length === 0) { %>
+      <p class="empty-state">עדיין אין טיפים. היו הראשונים לשתף!</p>
+    <% } else { %>
+      <div class="tips-accordion">
+        <% tips.forEach(function (t) { %>
+          <details class="tip-item">
+            <summary>
+              <span class="tip-cat-badge"><%= t.categoryLabel %></span>
+              <span class="tip-title"><%= t.title %></span>
+              <span class="tip-difficulty tip-difficulty-<%= t.difficulty_level %>"><%= t.difficulty_level %></span>
+            </summary>
+            <div class="tip-body">
+              <p><%= t.tip_text %></p>
+              <p class="tip-meta">
+                <i class="fa-regular fa-clock"></i> כ-<%= t.estimated_time_minutes %> דקות ·
+                <i class="fa-solid fa-user"></i> <%= t.author_name %>
+              </p>
+            </div>
+          </details>
+        <% }) %>
+      </div>
+    <% } %>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

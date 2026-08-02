@@ -1,0 +1,71 @@
+<%- include('../partials/header', { title, active }) %>
+
+<section id="publish-hero">
+  <div class="container">
+    <h1>שיתוף טיפ לתחזוקה</h1>
+    <p>עזרו לשכנים אחרים לשמור על הכלים שלהם במצב טוב.</p>
+  </div>
+</section>
+
+<section id="publish-section">
+  <div class="container">
+
+    <% if (errors && errors.length) { %>
+      <div class="form-status form-status-error">
+        <ul><% errors.forEach(function (err) { %><li><%= err %></li><% }) %></ul>
+      </div>
+    <% } %>
+
+    <form action="/tips/new" method="POST" class="publish-form" novalidate>
+      <fieldset>
+        <legend>פרטי הטיפ</legend>
+        <div class="form-row form-row-half">
+          <div>
+            <label for="tool_category">קטגוריית כלים *</label>
+            <select id="tool_category" name="tool_category" required>
+              <option value="">בחר קטגוריה</option>
+              <option value="drill">מקדחות</option>
+              <option value="ladder">סולמות</option>
+              <option value="garden">כלי גינה</option>
+              <option value="saw">כלי חיתוך</option>
+              <option value="general">כלים כלליים</option>
+            </select>
+          </div>
+          <div>
+            <label for="difficulty_level">רמת קושי *</label>
+            <select id="difficulty_level" name="difficulty_level" required>
+              <option value="קל">קל</option>
+              <option value="בינוני">בינוני</option>
+              <option value="מאתגר">מאתגר</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <label for="title">כותרת הטיפ *</label>
+          <input type="text" id="title" name="title" required minlength="5" value="<%= values.title || '' %>">
+        </div>
+        <div class="form-row">
+          <label for="tip_text">תוכן הטיפ * <span class="counter">לפחות 15 תווים</span></label>
+          <textarea id="tip_text" name="tip_text" required minlength="15" rows="3"><%= values.tip_text || '' %></textarea>
+        </div>
+        <div class="form-row">
+          <label for="estimated_time_minutes">זמן משוער (בדקות) *</label>
+          <input type="number" id="estimated_time_minutes" name="estimated_time_minutes" required min="1" max="600" value="<%= values.estimated_time_minutes || 15 %>">
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>פרטי הכותב/ת</legend>
+        <div class="form-row">
+          <label for="author_name">שם *</label>
+          <input type="text" id="author_name" name="author_name" required value="<%= values.author_name || (currentUser ? currentUser.username : '') %>">
+        </div>
+      </fieldset>
+
+      <button type="submit" class="btn btn-orange btn-lg btn-submit">פרסם טיפ</button>
+    </form>
+
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

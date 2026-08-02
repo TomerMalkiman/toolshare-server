@@ -1,0 +1,75 @@
+<%- include('../partials/header', { title, active: '' }) %>
+
+<section id="auth-section">
+  <div class="container auth-layout">
+
+    <div class="auth-form-col">
+      <h1>הרשמה ל-ToolShare</h1>
+      <p class="auth-sub">כדי לפרסם כלים, לכתוב ביקורות ולשתף טיפים - יש להירשם קודם.</p>
+
+      <% if (errors && errors.length) { %>
+        <div class="form-status form-status-error">
+          <ul>
+            <% errors.forEach(function (err) { %>
+              <li><%= err %></li>
+            <% }) %>
+          </ul>
+        </div>
+      <% } %>
+
+      <form action="/register" method="POST" class="publish-form" novalidate>
+        <fieldset>
+          <legend>פרטי התחברות</legend>
+          <div class="form-row">
+            <label for="username">שם משתמש *</label>
+            <input type="text" id="username" name="username" required minlength="3" value="<%= values.username || '' %>">
+          </div>
+          <div class="form-row">
+            <label for="password">סיסמה * <span class="counter">לפחות 6 תווים</span></label>
+            <input type="password" id="password" name="password" required minlength="6">
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>פרטים מזהים נוספים</legend>
+          <div class="form-row form-row-half">
+            <div>
+              <label for="city">עיר מגורים *</label>
+              <input type="text" id="city" name="city" required value="<%= values.city || '' %>">
+            </div>
+            <div>
+              <label for="neighborhood">שכונה *</label>
+              <input type="text" id="neighborhood" name="neighborhood" required value="<%= values.neighborhood || '' %>">
+            </div>
+          </div>
+          <div class="form-row form-row-half">
+            <div>
+              <label for="birth_year">שנת לידה *</label>
+              <input type="number" id="birth_year" name="birth_year" required min="1926" max="2010" value="<%= values.birth_year || '' %>">
+            </div>
+            <div>
+              <label for="occupation">עיסוק *</label>
+              <input type="text" id="occupation" name="occupation" required value="<%= values.occupation || '' %>">
+            </div>
+          </div>
+        </fieldset>
+
+        <button type="submit" class="btn btn-orange btn-lg btn-submit">הירשם</button>
+      </form>
+
+      <p class="auth-switch">כבר יש לך חשבון? <a href="/login">התחבר כאן</a></p>
+    </div>
+
+    <aside class="auth-info-col">
+      <h2>למה להירשם?</h2>
+      <ul class="auth-benefits">
+        <li><i class="fa-solid fa-screwdriver-wrench"></i> לפרסם כלים להשאלה בשכונה שלך</li>
+        <li><i class="fa-regular fa-comment"></i> לכתוב ביקורות ולעזור לשכנים אחרים</li>
+        <li><i class="fa-regular fa-lightbulb"></i> לשתף טיפים לתחזוקת כלים</li>
+      </ul>
+    </aside>
+
+  </div>
+</section>
+
+<%- include('../partials/footer') %>
