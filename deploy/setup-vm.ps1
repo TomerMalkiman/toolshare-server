@@ -1,4 +1,4 @@
-<#
+﻿<#
   setup-vm.ps1
   מריצים פעם אחת, ב-PowerShell שנפתח כ-Administrator, ישירות על ה-VM (vmedu483.mtacloud.co.il).
   הסקריפט: מתקין Node.js + Git + XAMPP (MySQL + phpMyAdmin), משכפל את הריפו, מקים מסד נתונים,
